@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — RemoteHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{heading:['Outfit','sans-serif'],body:['DM Sans','sans-serif']},colors:{dark:'#080810',card:'#0f0f1a',border:'#1e1e2e',accent:'#00d4ff',accent2:'#7c3aed',muted:'#6b7280'}}}}</script>
+  <style>
+    body{font-family:'DM Sans',sans-serif;background:#080810;color:#e2e8f0}
+    h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+    .glass{background:rgba(15,15,26,0.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.07)}
+    .gradient-text{background:linear-gradient(135deg,#00d4ff 0%,#7c3aed 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .glow{box-shadow:0 0 40px rgba(0,212,255,0.15)}
+    .card-hover{transition:transform 0.3s,box-shadow 0.3s}
+    .card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,212,255,0.12)}
+    #mobile-menu{display:none}#mobile-menu.open{display:block}
+    .nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#00d4ff;transition:width 0.3s}.nav-link:hover::after{width:100%}
+  </style>
+</head>
+<body>
+<nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="index.html" class="text-2xl font-bold font-heading gradient-text">RemoteHub</a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <a href="index.html" class="nav-link hover:text-white transition">Home</a>
+      <a href="explore-jobs.html" class="nav-link hover:text-white transition">Explore Jobs</a>
+      <a href="companies.html" class="nav-link hover:text-white transition">Companies</a>
+      <a href="resources.html" class="nav-link hover:text-white transition">Resources</a>
+      <a href="blog.html" class="nav-link hover:text-white transition">Blog</a>
+      <div class="relative group">
+        <button class="nav-link hover:text-white transition flex items-center gap-1">More ▾</button>
+        <div class="absolute top-8 left-0 w-44 glass rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-2xl">
+          <a href="community.html" class="block px-4 py-2 hover:text-accent transition text-sm">Community</a>
+          <a href="testimonials.html" class="block px-4 py-2 hover:text-accent transition text-sm">Testimonials</a>
+          <a href="faq.html" class="block px-4 py-2 hover:text-accent transition text-sm">FAQ</a>
+          <a href="contact.html" class="block px-4 py-2 hover:text-accent transition text-sm">Contact</a>
+          <a href="about.html" class="block px-4 py-2 hover:text-accent transition text-sm">About</a>
+          <a href="privacy.html" class="block px-4 py-2 hover:text-accent transition text-sm">Privacy</a>
+          <a href="terms.html" class="block px-4 py-2 hover:text-accent transition text-sm">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="#" class="px-4 py-2 text-sm text-slate-300 hover:text-white transition">Log In</a>
+      <a href="#" class="px-5 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-accent to-accent2 text-white hover:opacity-90 transition glow">Get Started</a>
+    </div>
+    <button class="md:hidden text-slate-300" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden mt-4 pb-2 flex flex-col gap-2 text-sm text-slate-300">
+    <a href="index.html" class="px-2 py-2 hover:text-accent">Home</a>
+    <a href="explore-jobs.html" class="px-2 py-2 hover:text-accent">Explore Jobs</a>
+    <a href="companies.html" class="px-2 py-2 hover:text-accent">Companies</a>
+    <a href="resources.html" class="px-2 py-2 hover:text-accent">Resources</a>
+    <a href="blog.html" class="px-2 py-2 hover:text-accent">Blog</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="relative pt-36 pb-20 px-6 text-center" style="background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,0.12) 0%,transparent 60%)">
+  <div class="max-w-3xl mx-auto">
+    <div class="inline-flex px-4 py-2 rounded-full glass text-xs text-accent border border-accent/20 mb-6">Our Story</div>
+    <h1 class="text-5xl md:text-6xl font-black font-heading mb-6">About <span class="gradient-text">RemoteHub</span></h1>
+    <p class="text-slate-400 text-lg leading-relaxed">We believe great work has no zip code. RemoteHub was built to prove that top talent and top companies don't need to be in the same city to do extraordinary things together.</p>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="py-20 px-6">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-3xl md:text-4xl font-black font-heading mb-6">Our <span class="gradient-text">Mission</span></h2>
+      <p class="text-slate-400 leading-relaxed mb-4">RemoteHub was founded in 2020 with a single mission: make remote work accessible to everyone, everywhere. We saw a world where talent was abundant but opportunity was geographically locked.</p>
+      <p class="text-slate-400 leading-relaxed mb-4">We built RemoteHub to break down those barriers — creating a platform where the best companies post jobs for global talent, and where every professional, regardless of where they live, can access world-class opportunities.</p>
+      <p class="text-slate-400 leading-relaxed">Today, we serve over 98,000 professionals and 4,800 companies across 140+ countries.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="glass rounded-2xl p-6 card-hover">
+        <div class="text-3xl font-black font-heading gradient-text mb-1">2020</div>
+        <div class="text-sm text-slate-400">Founded</div>
+      </div>
+      <div class="glass rounded-2xl p-6 card-hover">
+        <div class="text-3xl font-black font-heading gradient-text mb-1">98K+</div>
+        <div class="text-sm text-slate-400">Members</div>
+      </div>
+      <div class="glass rounded-2xl p-6 card-hover">
+        <div class="text-3xl font-black font-heading gradient-text mb-1">4.8K</div>
+        <div class="text-sm text-slate-400">Companies</div>
+      </div>
+      <div class="glass rounded-2xl p-6 card-hover">
+        <div class="text-3xl font-black font-heading gradient-text mb-1">140+</div>
+        <div class="text-sm text-slate-400">Countries</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="py-20 px-6 bg-gradient-to-b from-transparent to-slate-900/20">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-black font-heading text-center mb-12">Our <span class="gradient-text">Values</span></h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-8 card-hover">
+        <div class="text-4xl mb-4">🌍</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Location Freedom</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">We believe your postal code should never determine your career ceiling. Great work can happen from anywhere.</p>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover">
+        <div class="text-4xl mb-4">🤝</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Trust & Transparency</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Every job listing on RemoteHub is verified. Salary ranges are always shown. No games, no bait-and-switch.</p>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover">
+        <div class="text-4xl mb-4">🚀</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Continuous Growth</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">We build tools and resources to help remote workers upskill, connect, and grow throughout their careers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-black font-heading text-center mb-12">Meet the <span class="gradient-text">Team</span></h2>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="glass rounded-2xl p-6 text-center card-hover">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center text-xl font-bold mx-auto mb-4">SA</div>
+        <div class="font-semibold font-heading">Sarah Amir</div>
+        <div class="text-sm text-accent mt-1">CEO & Co-Founder</div>
+        <div class="text-xs text-slate-500 mt-2">Amsterdam, NL</div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center card-hover">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-xl font-bold mx-auto mb-4">MK</div>
+        <div class="font-semibold font-heading">Marcus Kim</div>
+        <div class="text-sm text-accent mt-1">CTO & Co-Founder</div>
+        <div class="text-xs text-slate-500 mt-2">Seoul, KR</div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center card-hover">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-xl font-bold mx-auto mb-4">LP</div>
+        <div class="font-semibold font-heading">Lena Park</div>
+        <div class="text-sm text-accent mt-1">Head of Design</div>
+        <div class="text-xs text-slate-500 mt-2">Lisbon, PT</div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center card-hover">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center text-xl font-bold mx-auto mb-4">JR</div>
+        <div class="font-semibold font-heading">James Rodriguez</div>
+        <div class="text-sm text-accent mt-1">Head of Growth</div>
+        <div class="text-xs text-slate-500 mt-2">Buenos Aires, AR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-border px-6 py-16">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8">
+    <div class="col-span-2">
+      <div class="text-2xl font-black font-heading gradient-text mb-4">RemoteHub</div>
+      <p class="text-slate-400 text-sm leading-relaxed">The world's most curated remote job platform.</p>
+    </div>
+    <div><div class="font-semibold mb-4 text-sm">Platform</div><div class="flex flex-col gap-2 text-sm text-slate-400"><a href="explore-jobs.html" class="hover:text-accent transition">Explore Jobs</a><a href="companies.html" class="hover:text-accent transition">Companies</a><a href="resources.html" class="hover:text-accent transition">Resources</a></div></div>
+    <div><div class="font-semibold mb-4 text-sm">Community</div><div class="flex flex-col gap-2 text-sm text-slate-400"><a href="community.html" class="hover:text-accent transition">Community</a><a href="faq.html" class="hover:text-accent transition">FAQ</a><a href="contact.html" class="hover:text-accent transition">Contact</a></div></div>
+    <div><div class="font-semibold mb-4 text-sm">Legal</div><div class="flex flex-col gap-2 text-sm text-slate-400"><a href="privacy.html" class="hover:text-accent transition">Privacy Policy</a><a href="terms.html" class="hover:text-accent transition">Terms</a></div></div>
+  </div>
+  <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-border text-sm text-slate-500 flex justify-between"><span>© 2025 RemoteHub.</span><span>Made for digital nomads</span></div>
+</footer>
+</body>
+</html>

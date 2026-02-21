@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ — RemoteHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{heading:['Outfit','sans-serif']},colors:{dark:'#080810',card:'#0f0f1a',border:'#1e1e2e',accent:'#00d4ff',accent2:'#7c3aed'}}}}</script>
+  <style>body{font-family:'DM Sans',sans-serif;background:#080810;color:#e2e8f0}h1,h2,h3{font-family:'Outfit',sans-serif}.glass{background:rgba(15,15,26,0.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.07)}.gradient-text{background:linear-gradient(135deg,#00d4ff 0%,#7c3aed 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.glow{box-shadow:0 0 40px rgba(0,212,255,0.15)}.accordion-content{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.2s}.accordion-content.open{max-height:500px;padding-bottom:1rem}#mobile-menu{display:none}#mobile-menu.open{display:block}.nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#00d4ff;transition:width 0.3s}.nav-link:hover::after{width:100%}</style>
+</head>
+<body>
+<nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="index.html" class="text-2xl font-bold font-heading gradient-text">RemoteHub</a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <a href="index.html" class="nav-link hover:text-white">Home</a>
+      <a href="explore-jobs.html" class="nav-link hover:text-white">Explore Jobs</a>
+      <a href="companies.html" class="nav-link hover:text-white">Companies</a>
+      <a href="resources.html" class="nav-link hover:text-white">Resources</a>
+      <a href="blog.html" class="nav-link hover:text-white">Blog</a>
+      <div class="relative group"><button class="nav-link hover:text-white">More ▾</button><div class="absolute top-8 left-0 w-44 glass rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"><a href="community.html" class="block px-4 py-2 hover:text-accent text-sm">Community</a><a href="testimonials.html" class="block px-4 py-2 hover:text-accent text-sm">Testimonials</a><a href="faq.html" class="block px-4 py-2 text-accent text-sm">FAQ</a><a href="contact.html" class="block px-4 py-2 hover:text-accent text-sm">Contact</a><a href="about.html" class="block px-4 py-2 hover:text-accent text-sm">About</a><a href="privacy.html" class="block px-4 py-2 hover:text-accent text-sm">Privacy</a><a href="terms.html" class="block px-4 py-2 hover:text-accent text-sm">Terms</a></div></div>
+    </div>
+    <div class="hidden md:flex items-center gap-3"><a href="#" class="px-4 py-2 text-sm text-slate-300">Log In</a><a href="#" class="px-5 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-accent to-accent2 text-white glow">Get Started</a></div>
+    <button class="md:hidden text-slate-300" onclick="document.getElementById('mobile-menu').classList.toggle('open')"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <div id="mobile-menu" class="md:hidden mt-4 pb-2 flex flex-col gap-2 text-sm text-slate-300"><a href="index.html" class="px-2 py-2 hover:text-accent">Home</a><a href="faq.html" class="px-2 py-2 text-accent">FAQ</a></div>
+</nav>
+
+<section class="pt-36 pb-12 px-6 text-center" style="background:radial-gradient(ellipse at 50% 0%,rgba(0,212,255,0.08) 0%,transparent 60%)">
+  <h1 class="text-4xl md:text-5xl font-black font-heading mb-4">Frequently Asked <span class="gradient-text">Questions</span></h1>
+  <p class="text-slate-400 max-w-xl mx-auto">Can't find an answer? <a href="contact.html" class="text-accent hover:underline">Contact our team</a></p>
+</section>
+
+<section class="py-10 pb-20 px-6">
+  <div class="max-w-3xl mx-auto">
+    <!-- Categories -->
+    <div class="flex flex-wrap gap-2 mb-10 justify-center">
+      <button class="px-4 py-2 rounded-full text-xs font-medium bg-gradient-to-r from-accent to-accent2 text-white">All</button>
+      <button class="px-4 py-2 rounded-full text-xs font-medium glass border border-slate-700 text-slate-300 hover:border-accent/40 transition">For Job Seekers</button>
+      <button class="px-4 py-2 rounded-full text-xs font-medium glass border border-slate-700 text-slate-300 hover:border-accent/40 transition">For Employers</button>
+      <button class="px-4 py-2 rounded-full text-xs font-medium glass border border-slate-700 text-slate-300 hover:border-accent/40 transition">Pricing & Plans</button>
+      <button class="px-4 py-2 rounded-full text-xs font-medium glass border border-slate-700 text-slate-300 hover:border-accent/40 transition">Account</button>
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="flex flex-col gap-3" id="faq-list">
+      <div class="glass rounded-2xl overflow-hidden accordion-item">
+        <button class="w-full flex items-center justify-between p-5 text-left font-semibold font-heading hover:text-accent transition accordion-trigger">
+          Is RemoteHub free to use for job seekers?
+          <span class="accordion-icon text-accent text-xl transition-transform">+</span>
+        </button>
+        <div class="accordion-content px-5 text-sm text-slate-400 leading-relaxed">
+          Yes! RemoteHub is completely free for job seekers. You can browse jobs, apply, access resources, and join the community without paying anything. We offer optional premium features like priority alerts and advanced filters for power users.
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden accordion-item">
+        <button class="w-full flex items-center justify-between p-5 text-left font-semibold font-heading hover:text-accent transition accordion-trigger">
+          How are jobs verified on RemoteHub?
+          <span class="accordion-icon text-accent text-xl transition-transform">+</span>
+        </button>
+        <div class="accordion-content px-5 text-sm text-slate-400 leading-relaxed">
+          Every job posted on RemoteHub goes through a manual verification process. We check that the company is legitimate, the role is truly remote, the salary range is real, and the posting meets our quality standards. We remove scams and misleading listings within 24 hours.
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden accordion-item">
+        <button class="w-full flex items-center justify-between p-5 text-left font-semibold font-heading hover:text-accent transition accordion-trigger">
+          Can I apply directly through RemoteHub?
+          <span class="accordion-icon text-accent text-xl transition-transform">+</span>
+        </button>
+        <div class="accordion-content px-5 text-sm text-slate-400 leading-relaxed">
+          Yes! Many jobs support one-click apply directly through your RemoteHub profile. For other positions, we redirect you to the employer's application page. In all cases, you'll know exactly where your application goes.
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden accordion-item">
+        <button class="w-full flex items-center justify-between p-5 text-left font-semibold font-heading hover:text-accent transition accordion-trigger">
+          How do I set up job alerts?
+          <span class="accordion-icon text-accent text-xl transition-transform">+</span>
+        </button>
+        <div class="accordion-content px-5 text-sm text-slate-400 leading-relaxed">
+          After creating your free account, go to your profile settings and select "Job Alerts." You can set filters for categories, salary range, location restrictions, job type, and more. Alerts are delivered via email or push notification.
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden accordion-item">
+        <button class="w-full flex items-center justify-between p-5 text-left font-semibold font-heading hover:text-accent transition accordion-trigger">
+          I'm a company. How do I post jobs?
+          <span class="accordion-icon text-accent text-xl transition-transform">+</span>
+        </button>
+        <div class="accordion-content px-5 text-sm text-slate-400 leading-relaxed">
+          Companies can post jobs by creating a verified company account. We offer flexible plans starting at $99/month. All job posts are manually reviewed before going live. Contact us at companies@remotehub.io or visit our employer page.
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden accordion-item">
+        <button class="w-full flex items-center justify-between p-5 text-left font-semibold font-heading hover:text-accent transition accordion-trigger">
+          What's the difference between Free and Premium for job seekers?
+          <span class="accordion-icon text-accent text-xl transition-transform">+</span>
+        </button>
+        <div class="accordion-content px-5 text-sm text-slate-400 leading-relaxed">
+          Free users get full access to job listings, the community, resources, and basic alerts. Premium ($9/month) adds: early access to new listings (before they go public), advanced salary filter, application tracker, resume review by our team, and priority customer support.
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden accordion-item">
+        <button class="w-full flex items-center justify-between p-5 text-left font-semibold font-heading hover:text-accent transition accordion-trigger">
+          How often are new jobs added?
+          <span class="accordion-icon text-accent text-xl transition-transform">+</span>
+        </button>
+        <div class="accordion-content px-5 text-sm text-slate-400 leading-relaxed">
+          New jobs are added every day. On average, we add 150–250 new verified remote positions daily. Premium members get notified within minutes of a new post matching their criteria.
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden accordion-item">
+        <button class="w-full flex items-center justify-between p-5 text-left font-semibold font-heading hover:text-accent transition accordion-trigger">
+          Can I delete my account?
+          <span class="accordion-icon text-accent text-xl transition-transform">+</span>
+        </button>
+        <div class="accordion-content px-5 text-sm text-slate-400 leading-relaxed">
+          Yes. You can delete your account at any time from your account settings. Upon deletion, all your personal data will be permanently removed within 30 days in accordance with our Privacy Policy and applicable data protection laws.
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden accordion-item">
+        <button class="w-full flex items-center justify-between p-5 text-left font-semibold font-heading hover:text-accent transition accordion-trigger">
+          I found a scam or fake job. How do I report it?
+          <span class="accordion-icon text-accent text-xl transition-transform">+</span>
+        </button>
+        <div class="accordion-content px-5 text-sm text-slate-400 leading-relaxed">
+          Use the "Report" button on any job listing, or email us at trust@remotehub.io. We take this very seriously and investigate all reports within 24 hours. Reported jobs are temporarily hidden while under review.
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="mt-12 glass rounded-2xl p-8 text-center">
+      <h3 class="text-xl font-bold font-heading mb-3">Still have questions?</h3>
+      <p class="text-slate-400 text-sm mb-5">Our support team replies within 2 hours on weekdays.</p>
+      <a href="contact.html" class="px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent2 text-white text-sm font-semibold hover:opacity-90 transition">Contact Support →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-border px-6 py-10">
+  <div class="max-w-7xl mx-auto text-center text-sm text-slate-500">© 2025 RemoteHub · <a href="privacy.html" class="hover:text-accent">Privacy</a> · <a href="terms.html" class="hover:text-accent">Terms</a></div>
+</footer>
+
+<script>
+  document.querySelectorAll('.accordion-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.accordion-icon');
+      const isOpen = content.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+      document.querySelectorAll('.accordion-icon').forEach(i => { i.textContent = '+'; i.style.transform = 'rotate(0deg)'; });
+      // Toggle clicked
+      if (!isOpen) {
+        content.classList.add('open');
+        icon.textContent = '×';
+        icon.style.transform = 'rotate(0deg)';
+      }
+    });
+  });
+</script>
+</body>
+</html>

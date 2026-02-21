@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RemoteHub — Work From Anywhere</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { heading: ['Outfit','sans-serif'], body: ['DM Sans','sans-serif'] },
+          colors: {
+            dark: '#080810',
+            card: '#0f0f1a',
+            border: '#1e1e2e',
+            accent: '#00d4ff',
+            accent2: '#7c3aed',
+            muted: '#6b7280',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background: #080810; color: #e2e8f0; }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Outfit', sans-serif; }
+    .glow { box-shadow: 0 0 40px rgba(0,212,255,0.15); }
+    .glow-hover:hover { box-shadow: 0 0 30px rgba(0,212,255,0.25); transition: box-shadow 0.3s; }
+    .glass { background: rgba(15,15,26,0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.07); }
+    .gradient-text { background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-bg { background: radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.12) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(0,212,255,0.10) 0%, transparent 50%), #080810; }
+    .blob { position:absolute; border-radius:50%; filter: blur(80px); opacity:0.15; pointer-events:none; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-fadeup { animation: fadeUp 0.7s ease forwards; }
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px; background:#00d4ff; transition:width 0.3s; }
+    .nav-link:hover::after { width:100%; }
+    .card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,212,255,0.12); }
+    /* Mobile nav */
+    #mobile-menu { display:none; }
+    #mobile-menu.open { display:block; }
+  </style>
+</head>
+<body class="hero-bg">
+
+<!-- NAVBAR -->
+<nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="index.html" class="text-2xl font-bold font-heading gradient-text">RemoteHub</a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <a href="index.html" class="nav-link text-accent">Home</a>
+      <a href="explore-jobs.html" class="nav-link hover:text-white transition">Explore Jobs</a>
+      <a href="companies.html" class="nav-link hover:text-white transition">Companies</a>
+      <a href="resources.html" class="nav-link hover:text-white transition">Resources</a>
+      <a href="blog.html" class="nav-link hover:text-white transition">Blog</a>
+      <div class="relative group">
+        <button class="nav-link hover:text-white transition flex items-center gap-1">More ▾</button>
+        <div class="absolute top-8 left-0 w-44 glass rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-2xl">
+          <a href="community.html" class="block px-4 py-2 hover:text-accent transition text-sm">Community</a>
+          <a href="testimonials.html" class="block px-4 py-2 hover:text-accent transition text-sm">Testimonials</a>
+          <a href="faq.html" class="block px-4 py-2 hover:text-accent transition text-sm">FAQ</a>
+          <a href="contact.html" class="block px-4 py-2 hover:text-accent transition text-sm">Contact</a>
+          <a href="about.html" class="block px-4 py-2 hover:text-accent transition text-sm">About</a>
+          <a href="privacy.html" class="block px-4 py-2 hover:text-accent transition text-sm">Privacy</a>
+          <a href="terms.html" class="block px-4 py-2 hover:text-accent transition text-sm">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="#" class="px-4 py-2 text-sm text-slate-300 hover:text-white transition">Log In</a>
+      <a href="#" class="px-5 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-accent to-accent2 text-white hover:opacity-90 transition glow">Get Started</a>
+    </div>
+    <button id="menu-toggle" class="md:hidden text-slate-300 hover:text-white" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden mt-4 pb-2 flex flex-col gap-2 text-sm text-slate-300">
+    <a href="index.html" class="px-2 py-2 hover:text-accent">Home</a>
+    <a href="explore-jobs.html" class="px-2 py-2 hover:text-accent">Explore Jobs</a>
+    <a href="companies.html" class="px-2 py-2 hover:text-accent">Companies</a>
+    <a href="resources.html" class="px-2 py-2 hover:text-accent">Resources</a>
+    <a href="blog.html" class="px-2 py-2 hover:text-accent">Blog</a>
+    <a href="community.html" class="px-2 py-2 hover:text-accent">Community</a>
+    <a href="testimonials.html" class="px-2 py-2 hover:text-accent">Testimonials</a>
+    <a href="faq.html" class="px-2 py-2 hover:text-accent">FAQ</a>
+    <a href="contact.html" class="px-2 py-2 hover:text-accent">Contact</a>
+    <a href="about.html" class="px-2 py-2 hover:text-accent">About</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center px-6 pt-24">
+  <div class="blob w-96 h-96 bg-accent top-20 left-10" style="position:absolute"></div>
+  <div class="blob w-80 h-80 bg-accent2" style="top:40%;right:5%;position:absolute"></div>
+  <div class="max-w-5xl mx-auto text-center animate-fadeup">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-xs font-medium text-accent mb-8 border border-accent/20">
+      <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+      12,000+ remote jobs updated daily
+    </div>
+    <h1 class="text-5xl md:text-7xl font-black font-heading leading-tight mb-6">
+      Work From<br/>
+      <span class="gradient-text">Anywhere.</span><br/>
+      Live Everywhere.
+    </h1>
+    <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
+      The world's most curated remote job platform. Find your dream role, connect with global companies, and build the career you actually want.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+      <a href="explore-jobs.html" class="px-8 py-4 text-base font-semibold rounded-full bg-gradient-to-r from-accent to-accent2 text-white hover:opacity-90 transition glow">Explore Jobs →</a>
+      <a href="companies.html" class="px-8 py-4 text-base font-semibold rounded-full glass hover:border-accent/40 transition border border-slate-700">Browse Companies</a>
+    </div>
+    <!-- Search Bar -->
+    <div class="glass rounded-2xl p-4 max-w-3xl mx-auto flex flex-col sm:flex-row gap-3 glow">
+      <input type="text" placeholder="Job title, skill or keyword..." class="flex-1 bg-transparent px-4 py-3 text-sm outline-none placeholder-slate-500"/>
+      <select class="bg-transparent px-4 py-3 text-sm outline-none text-slate-400 border-l border-slate-700">
+        <option>All Categories</option>
+        <option>Engineering</option>
+        <option>Design</option>
+        <option>Marketing</option>
+        <option>Finance</option>
+      </select>
+      <button class="px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent2 text-white text-sm font-semibold hover:opacity-90 transition">Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="py-16 px-6">
+  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="glass rounded-2xl p-6 text-center card-hover glow-hover">
+      <div class="text-3xl font-black font-heading gradient-text mb-1">12K+</div>
+      <div class="text-sm text-slate-400">Active Jobs</div>
+    </div>
+    <div class="glass rounded-2xl p-6 text-center card-hover glow-hover">
+      <div class="text-3xl font-black font-heading gradient-text mb-1">4.8K</div>
+      <div class="text-sm text-slate-400">Companies</div>
+    </div>
+    <div class="glass rounded-2xl p-6 text-center card-hover glow-hover">
+      <div class="text-3xl font-black font-heading gradient-text mb-1">98K</div>
+      <div class="text-sm text-slate-400">Members</div>
+    </div>
+    <div class="glass rounded-2xl p-6 text-center card-hover glow-hover">
+      <div class="text-3xl font-black font-heading gradient-text mb-1">140+</div>
+      <div class="text-sm text-slate-400">Countries</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED JOBS -->
+<section class="py-20 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center justify-between mb-12">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-black font-heading">Featured <span class="gradient-text">Remote Jobs</span></h2>
+        <p class="text-slate-400 mt-2">Handpicked opportunities from top global companies</p>
+      </div>
+      <a href="explore-jobs.html" class="hidden md:block text-accent text-sm hover:underline">View all jobs →</a>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Job Card 1 -->
+      <div class="glass rounded-2xl p-6 card-hover glow-hover">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">S</div>
+          <span class="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium border border-accent/20">Full-time</span>
+        </div>
+        <h3 class="text-lg font-semibold font-heading mb-1">Senior Frontend Engineer</h3>
+        <p class="text-slate-400 text-sm mb-3">Stripe · San Francisco (Remote)</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">React</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">TypeScript</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">Node.js</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-green-400 font-semibold">$140K – $180K</span>
+          <a href="explore-jobs.html" class="text-accent hover:underline">Apply →</a>
+        </div>
+      </div>
+      <!-- Job Card 2 -->
+      <div class="glass rounded-2xl p-6 card-hover glow-hover">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-white font-bold text-lg">N</div>
+          <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-medium border border-purple-500/20">Contract</span>
+        </div>
+        <h3 class="text-lg font-semibold font-heading mb-1">Product Designer</h3>
+        <p class="text-slate-400 text-sm mb-3">Notion · Worldwide Remote</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">Figma</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">UX Research</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">Prototyping</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-green-400 font-semibold">$90K – $120K</span>
+          <a href="explore-jobs.html" class="text-accent hover:underline">Apply →</a>
+        </div>
+      </div>
+      <!-- Job Card 3 -->
+      <div class="glass rounded-2xl p-6 card-hover glow-hover">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-bold text-lg">V</div>
+          <span class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-medium border border-green-500/20">Part-time</span>
+        </div>
+        <h3 class="text-lg font-semibold font-heading mb-1">DevOps Engineer</h3>
+        <p class="text-slate-400 text-sm mb-3">Vercel · USA / EU Remote</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">Kubernetes</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">AWS</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">CI/CD</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-green-400 font-semibold">$110K – $150K</span>
+          <a href="explore-jobs.html" class="text-accent hover:underline">Apply →</a>
+        </div>
+      </div>
+      <!-- Job Card 4 -->
+      <div class="glass rounded-2xl p-6 card-hover glow-hover">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white font-bold text-lg">L</div>
+          <span class="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium border border-accent/20">Full-time</span>
+        </div>
+        <h3 class="text-lg font-semibold font-heading mb-1">Marketing Lead</h3>
+        <p class="text-slate-400 text-sm mb-3">Linear · Worldwide Remote</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">SEO</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">Content Strategy</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">Analytics</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-green-400 font-semibold">$80K – $110K</span>
+          <a href="explore-jobs.html" class="text-accent hover:underline">Apply →</a>
+        </div>
+      </div>
+      <!-- Job Card 5 -->
+      <div class="glass rounded-2xl p-6 card-hover glow-hover">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg">A</div>
+          <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-medium border border-purple-500/20">Contract</span>
+        </div>
+        <h3 class="text-lg font-semibold font-heading mb-1">Data Scientist</h3>
+        <p class="text-slate-400 text-sm mb-3">Anthropic · USA Remote</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">Python</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">ML</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">SQL</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-green-400 font-semibold">$130K – $170K</span>
+          <a href="explore-jobs.html" class="text-accent hover:underline">Apply →</a>
+        </div>
+      </div>
+      <!-- Job Card 6 -->
+      <div class="glass rounded-2xl p-6 card-hover glow-hover">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center text-white font-bold text-lg">G</div>
+          <span class="px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-medium border border-green-500/20">Full-time</span>
+        </div>
+        <h3 class="text-lg font-semibold font-heading mb-1">Backend Engineer</h3>
+        <p class="text-slate-400 text-sm mb-3">GitLab · Worldwide Remote</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">Go</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">PostgreSQL</span>
+          <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-slate-300">Redis</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-green-400 font-semibold">$120K – $160K</span>
+          <a href="explore-jobs.html" class="text-accent hover:underline">Apply →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="py-20 px-6 bg-gradient-to-b from-transparent to-card/30">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-black font-heading text-center mb-4">Browse by <span class="gradient-text">Category</span></h2>
+    <p class="text-slate-400 text-center mb-12">Find the right role in your field</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass rounded-2xl p-5 text-center card-hover glow-hover cursor-pointer group">
+        <div class="text-3xl mb-3">💻</div>
+        <div class="font-semibold font-heading group-hover:text-accent transition">Engineering</div>
+        <div class="text-xs text-slate-400 mt-1">3,240 jobs</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center card-hover glow-hover cursor-pointer group">
+        <div class="text-3xl mb-3">🎨</div>
+        <div class="font-semibold font-heading group-hover:text-accent transition">Design</div>
+        <div class="text-xs text-slate-400 mt-1">1,180 jobs</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center card-hover glow-hover cursor-pointer group">
+        <div class="text-3xl mb-3">📈</div>
+        <div class="font-semibold font-heading group-hover:text-accent transition">Marketing</div>
+        <div class="text-xs text-slate-400 mt-1">980 jobs</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center card-hover glow-hover cursor-pointer group">
+        <div class="text-3xl mb-3">💼</div>
+        <div class="font-semibold font-heading group-hover:text-accent transition">Management</div>
+        <div class="text-xs text-slate-400 mt-1">720 jobs</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center card-hover glow-hover cursor-pointer group">
+        <div class="text-3xl mb-3">📊</div>
+        <div class="font-semibold font-heading group-hover:text-accent transition">Finance</div>
+        <div class="text-xs text-slate-400 mt-1">560 jobs</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center card-hover glow-hover cursor-pointer group">
+        <div class="text-3xl mb-3">✍️</div>
+        <div class="font-semibold font-heading group-hover:text-accent transition">Writing</div>
+        <div class="text-xs text-slate-400 mt-1">430 jobs</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center card-hover glow-hover cursor-pointer group">
+        <div class="text-3xl mb-3">🎧</div>
+        <div class="font-semibold font-heading group-hover:text-accent transition">Support</div>
+        <div class="text-xs text-slate-400 mt-1">380 jobs</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center card-hover glow-hover cursor-pointer group">
+        <div class="text-3xl mb-3">🔬</div>
+        <div class="font-semibold font-heading group-hover:text-accent transition">Data & AI</div>
+        <div class="text-xs text-slate-400 mt-1">1,540 jobs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-black font-heading text-center mb-4">How It <span class="gradient-text">Works</span></h2>
+    <p class="text-slate-400 text-center mb-16">Three simple steps to your next remote role</p>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-2xl font-black mx-auto mb-6 glow">1</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Create Your Profile</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Set up your profile with skills, experience, and your ideal work setup in minutes.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-2xl font-black mx-auto mb-6 glow">2</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Explore & Apply</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Browse thousands of curated remote jobs and apply with a single click using your profile.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-2xl font-black mx-auto mb-6 glow">3</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Get Hired</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Connect with employers, ace your interview, and start working from wherever you choose.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL SNIPPET -->
+<section class="py-20 px-6">
+  <div class="max-w-4xl mx-auto text-center">
+    <div class="glass rounded-3xl p-10 glow">
+      <div class="text-5xl mb-6">❝</div>
+      <p class="text-xl md:text-2xl font-heading font-light leading-relaxed text-slate-200 mb-8">"RemoteHub completely changed my life. I landed a $130K engineering role at a US startup while living in Lisbon. The quality of jobs here is unmatched."</p>
+      <div class="flex items-center justify-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-white font-bold">AK</div>
+        <div class="text-left">
+          <div class="font-semibold">Alex Kim</div>
+          <div class="text-sm text-slate-400">Senior Engineer @ Loom · Lisbon, Portugal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="rounded-3xl p-12 text-center" style="background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(124,58,237,0.15)); border: 1px solid rgba(0,212,255,0.2);">
+      <h2 class="text-4xl md:text-5xl font-black font-heading mb-4">Ready to Go Remote?</h2>
+      <p class="text-slate-400 text-lg mb-8">Join 98,000+ professionals who found their perfect remote job.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="explore-jobs.html" class="px-8 py-4 rounded-full bg-gradient-to-r from-accent to-accent2 text-white font-semibold hover:opacity-90 transition glow">Browse All Jobs</a>
+        <a href="about.html" class="px-8 py-4 rounded-full glass hover:border-accent/40 transition border border-slate-700 font-semibold">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-border px-6 py-16">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8">
+    <div class="col-span-2">
+      <div class="text-2xl font-black font-heading gradient-text mb-4">RemoteHub</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-6">The world's most curated remote job platform connecting digital nomads with top global companies.</p>
+      <div class="flex gap-4">
+        <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center text-slate-400 hover:text-accent transition text-sm">𝕏</a>
+        <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center text-slate-400 hover:text-accent transition text-sm">in</a>
+        <a href="#" class="w-9 h-9 glass rounded-lg flex items-center justify-center text-slate-400 hover:text-accent transition text-sm">gh</a>
+      </div>
+    </div>
+    <div>
+      <div class="font-semibold mb-4 text-sm">Platform</div>
+      <div class="flex flex-col gap-2 text-sm text-slate-400">
+        <a href="explore-jobs.html" class="hover:text-accent transition">Explore Jobs</a>
+        <a href="companies.html" class="hover:text-accent transition">Companies</a>
+        <a href="resources.html" class="hover:text-accent transition">Resources</a>
+        <a href="blog.html" class="hover:text-accent transition">Blog</a>
+      </div>
+    </div>
+    <div>
+      <div class="font-semibold mb-4 text-sm">Community</div>
+      <div class="flex flex-col gap-2 text-sm text-slate-400">
+        <a href="community.html" class="hover:text-accent transition">Community</a>
+        <a href="testimonials.html" class="hover:text-accent transition">Testimonials</a>
+        <a href="faq.html" class="hover:text-accent transition">FAQ</a>
+        <a href="contact.html" class="hover:text-accent transition">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="font-semibold mb-4 text-sm">Legal</div>
+      <div class="flex flex-col gap-2 text-sm text-slate-400">
+        <a href="about.html" class="hover:text-accent transition">About Us</a>
+        <a href="privacy.html" class="hover:text-accent transition">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-accent transition">Terms & Conditions</a>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-border text-sm text-slate-500 flex flex-col md:flex-row justify-between gap-4">
+    <span>© 2025 RemoteHub. All rights reserved.</span>
+    <span>Made with ❤️ for digital nomads worldwide</span>
+  </div>
+</footer>
+
+</body>
+</html>

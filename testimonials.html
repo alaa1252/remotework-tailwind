@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Testimonials — RemoteHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{heading:['Outfit','sans-serif']},colors:{dark:'#080810',card:'#0f0f1a',border:'#1e1e2e',accent:'#00d4ff',accent2:'#7c3aed'}}}}</script>
+  <style>body{font-family:'DM Sans',sans-serif;background:#080810;color:#e2e8f0}h1,h2,h3{font-family:'Outfit',sans-serif}.glass{background:rgba(15,15,26,0.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.07)}.gradient-text{background:linear-gradient(135deg,#00d4ff 0%,#7c3aed 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.glow{box-shadow:0 0 40px rgba(0,212,255,0.15)}.card-hover{transition:transform 0.3s,box-shadow 0.3s}.card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,212,255,0.12)}#mobile-menu{display:none}#mobile-menu.open{display:block}.nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#00d4ff;transition:width 0.3s}.nav-link:hover::after{width:100%}.stars{color:#f59e0b}</style>
+</head>
+<body>
+<nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="index.html" class="text-2xl font-bold font-heading gradient-text">RemoteHub</a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <a href="index.html" class="nav-link hover:text-white">Home</a>
+      <a href="explore-jobs.html" class="nav-link hover:text-white">Explore Jobs</a>
+      <a href="companies.html" class="nav-link hover:text-white">Companies</a>
+      <a href="resources.html" class="nav-link hover:text-white">Resources</a>
+      <a href="blog.html" class="nav-link hover:text-white">Blog</a>
+      <div class="relative group"><button class="nav-link hover:text-white">More ▾</button><div class="absolute top-8 left-0 w-44 glass rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"><a href="community.html" class="block px-4 py-2 hover:text-accent text-sm">Community</a><a href="testimonials.html" class="block px-4 py-2 text-accent text-sm">Testimonials</a><a href="faq.html" class="block px-4 py-2 hover:text-accent text-sm">FAQ</a><a href="contact.html" class="block px-4 py-2 hover:text-accent text-sm">Contact</a><a href="about.html" class="block px-4 py-2 hover:text-accent text-sm">About</a><a href="privacy.html" class="block px-4 py-2 hover:text-accent text-sm">Privacy</a><a href="terms.html" class="block px-4 py-2 hover:text-accent text-sm">Terms</a></div></div>
+    </div>
+    <div class="hidden md:flex items-center gap-3"><a href="#" class="px-4 py-2 text-sm text-slate-300">Log In</a><a href="#" class="px-5 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-accent to-accent2 text-white glow">Get Started</a></div>
+    <button class="md:hidden text-slate-300" onclick="document.getElementById('mobile-menu').classList.toggle('open')"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <div id="mobile-menu" class="md:hidden mt-4 pb-2 flex flex-col gap-2 text-sm text-slate-300"><a href="index.html" class="px-2 py-2 hover:text-accent">Home</a><a href="testimonials.html" class="px-2 py-2 text-accent">Testimonials</a></div>
+</nav>
+
+<section class="pt-36 pb-12 px-6 text-center" style="background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,0.1) 0%,transparent 60%)">
+  <h1 class="text-4xl md:text-5xl font-black font-heading mb-4">Stories of <span class="gradient-text">Success</span></h1>
+  <p class="text-slate-400 max-w-2xl mx-auto">Real people, real salaries, real freedom. Here's what our members say.</p>
+</section>
+
+<!-- HERO TESTIMONIAL -->
+<section class="py-10 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="glass rounded-3xl p-10 glow mb-8" style="border:1px solid rgba(0,212,255,0.2)">
+      <div class="stars text-2xl mb-4">★★★★★</div>
+      <p class="text-xl md:text-2xl font-heading font-light leading-relaxed text-slate-200 mb-8">"I was working a 9-5 in a city I didn't choose. RemoteHub helped me land a $160K role at a US startup. Now I work from Bali with a view of rice fields. This platform genuinely changed my life."</p>
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-white font-bold text-lg">AK</div>
+        <div>
+          <div class="font-semibold font-heading">Alex Kim</div>
+          <div class="text-sm text-slate-400">Senior Engineer @ Loom · Bali, Indonesia 🇮🇩</div>
+          <div class="text-sm text-green-400 mt-1">Salary: $160K/year</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS GRID -->
+<section class="py-6 pb-20 px-6">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="stars text-sm mb-3">★★★★★</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-4">"Found a fully remote design role in 3 weeks. The filtering is incredible — I filtered by salary, timezone, and tools, and every result was exactly what I wanted."</p>
+      <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white font-bold text-sm">LP</div><div><div class="text-sm font-semibold">Lena Park</div><div class="text-xs text-slate-500">UX Designer · Lisbon 🇵🇹</div></div></div>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="stars text-sm mb-3">★★★★★</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-4">"The community alone is worth it. I got my resume reviewed, practiced mock interviews with members, and had 4 job offers within a month. Unbelievable."</p>
+      <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-white font-bold text-sm">MK</div><div><div class="text-sm font-semibold">Marcus K.</div><div class="text-xs text-slate-500">Backend Dev · Seoul 🇰🇷</div></div></div>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="stars text-sm mb-3">★★★★★</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-4">"I went from $45K/year in Buenos Aires to $95K/year remote. The salary guides and negotiation resources on RemoteHub gave me the confidence to ask for what I'm worth."</p>
+      <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center text-white font-bold text-sm">JR</div><div><div class="text-sm font-semibold">James Rodriguez</div><div class="text-xs text-slate-500">Product Manager · Buenos Aires 🇦🇷</div></div></div>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="stars text-sm mb-3">★★★★☆</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-4">"Every single job is properly verified and has a real salary range. No more guessing, no more wasted time on low-ball offers. RemoteHub respects your time."</p>
+      <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm">RM</div><div><div class="text-sm font-semibold">Ravi Mehta</div><div class="text-xs text-slate-500">Data Analyst · Mumbai 🇮🇳</div></div></div>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="stars text-sm mb-3">★★★★★</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-4">"As a mom of two who needed flexibility, I never thought I'd land a $110K remote role. RemoteHub made it possible. I now work school hours and earn more than ever."</p>
+      <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center text-white font-bold text-sm">SD</div><div><div class="text-sm font-semibold">Sofia D.</div><div class="text-xs text-slate-500">Marketing Director · Toronto 🇨🇦</div></div></div>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="stars text-sm mb-3">★★★★★</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-4">"I've used every remote job board. RemoteHub is on a different level. The curation, the UI, the community — it's the only platform I recommend to my developer friends."</p>
+      <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white font-bold text-sm">OT</div><div><div class="text-sm font-semibold">Omar T.</div><div class="text-xs text-slate-500">Fullstack Dev · Dubai 🇦🇪</div></div></div>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="stars text-sm mb-3">★★★★★</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-4">"The blog and resources section helped me prepare my remote work portfolio. I turned it into a $140K offer in just 6 weeks of searching."</p>
+      <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-blue-700 flex items-center justify-center text-white font-bold text-sm">HN</div><div><div class="text-sm font-semibold">Hannah N.</div><div class="text-xs text-slate-500">Frontend Dev · Berlin 🇩🇪</div></div></div>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="stars text-sm mb-3">★★★★★</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-4">"I was skeptical about fully remote work being legitimate and sustainable. RemoteHub's verified company profiles completely changed my mind. 2 years remote now and loving it."</p>
+      <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white font-bold text-sm">PT</div><div><div class="text-sm font-semibold">Paulo T.</div><div class="text-xs text-slate-500">QA Engineer · São Paulo 🇧🇷</div></div></div>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="stars text-sm mb-3">★★★★★</div>
+      <p class="text-slate-400 text-sm leading-relaxed mb-4">"RemoteHub's job alerts are so accurate. I set my preferences once, and every single alert is relevant. Found my current $125K job from an alert on my phone."</p>
+      <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white font-bold text-sm">YL</div><div><div class="text-sm font-semibold">Yuki L.</div><div class="text-xs text-slate-500">Cloud Architect · Tokyo 🇯🇵</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-border px-6 py-10">
+  <div class="max-w-7xl mx-auto text-center text-sm text-slate-500">© 2025 RemoteHub · <a href="privacy.html" class="hover:text-accent">Privacy</a> · <a href="terms.html" class="hover:text-accent">Terms</a></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog — RemoteHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{heading:['Outfit','sans-serif']},colors:{dark:'#080810',card:'#0f0f1a',border:'#1e1e2e',accent:'#00d4ff',accent2:'#7c3aed'}}}}</script>
+  <style>body{font-family:'DM Sans',sans-serif;background:#080810;color:#e2e8f0}h1,h2,h3{font-family:'Outfit',sans-serif}.glass{background:rgba(15,15,26,0.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.07)}.gradient-text{background:linear-gradient(135deg,#00d4ff 0%,#7c3aed 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.glow{box-shadow:0 0 40px rgba(0,212,255,0.15)}.card-hover{transition:transform 0.3s,box-shadow 0.3s}.card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,212,255,0.12)}#mobile-menu{display:none}#mobile-menu.open{display:block}.nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#00d4ff;transition:width 0.3s}.nav-link:hover::after{width:100%}</style>
+</head>
+<body>
+<nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="index.html" class="text-2xl font-bold font-heading gradient-text">RemoteHub</a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <a href="index.html" class="nav-link hover:text-white">Home</a>
+      <a href="explore-jobs.html" class="nav-link hover:text-white">Explore Jobs</a>
+      <a href="companies.html" class="nav-link hover:text-white">Companies</a>
+      <a href="resources.html" class="nav-link hover:text-white">Resources</a>
+      <a href="blog.html" class="nav-link text-accent">Blog</a>
+      <div class="relative group"><button class="nav-link hover:text-white">More ▾</button><div class="absolute top-8 left-0 w-44 glass rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"><a href="community.html" class="block px-4 py-2 hover:text-accent text-sm">Community</a><a href="testimonials.html" class="block px-4 py-2 hover:text-accent text-sm">Testimonials</a><a href="faq.html" class="block px-4 py-2 hover:text-accent text-sm">FAQ</a><a href="contact.html" class="block px-4 py-2 hover:text-accent text-sm">Contact</a><a href="about.html" class="block px-4 py-2 hover:text-accent text-sm">About</a><a href="privacy.html" class="block px-4 py-2 hover:text-accent text-sm">Privacy</a><a href="terms.html" class="block px-4 py-2 hover:text-accent text-sm">Terms</a></div></div>
+    </div>
+    <div class="hidden md:flex items-center gap-3"><a href="#" class="px-4 py-2 text-sm text-slate-300">Log In</a><a href="#" class="px-5 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-accent to-accent2 text-white glow">Get Started</a></div>
+    <button class="md:hidden text-slate-300" onclick="document.getElementById('mobile-menu').classList.toggle('open')"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <div id="mobile-menu" class="md:hidden mt-4 pb-2 flex flex-col gap-2 text-sm text-slate-300"><a href="index.html" class="px-2 py-2 hover:text-accent">Home</a><a href="explore-jobs.html" class="px-2 py-2 hover:text-accent">Explore Jobs</a><a href="blog.html" class="px-2 py-2 text-accent">Blog</a></div>
+</nav>
+
+<section class="pt-36 pb-12 px-6" style="background:radial-gradient(ellipse at 50% 0%,rgba(0,212,255,0.08) 0%,transparent 60%)">
+  <div class="max-w-7xl mx-auto text-center">
+    <h1 class="text-4xl md:text-5xl font-black font-heading mb-4">Remote Work <span class="gradient-text">Insights</span></h1>
+    <p class="text-slate-400 max-w-2xl mx-auto">Tips, stories, and guides for thriving in the remote-first era</p>
+  </div>
+</section>
+
+<section class="py-10 px-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Featured post -->
+    <div class="glass rounded-3xl overflow-hidden mb-10 card-hover" style="background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(124,58,237,0.08));border:1px solid rgba(0,212,255,0.15)">
+      <div class="p-8 md:p-12">
+        <span class="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs border border-accent/20 mb-4 inline-block">Featured</span>
+        <h2 class="text-3xl md:text-4xl font-black font-heading mb-4">The Complete Guide to Landing a $100K Remote Job in 2025</h2>
+        <p class="text-slate-400 leading-relaxed mb-6 max-w-3xl">Everything you need to know about finding, applying for, and succeeding in high-paying remote positions — from building a compelling remote resume to acing async interviews.</p>
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-white font-bold text-sm">SA</div>
+          <div><div class="text-sm font-semibold">Sarah Amir</div><div class="text-xs text-slate-500">Jun 12, 2025 · 12 min read</div></div>
+          <a href="#" class="ml-auto px-5 py-2 rounded-xl bg-gradient-to-r from-accent to-accent2 text-white text-sm font-semibold hover:opacity-90 transition">Read Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-40 flex items-center justify-center text-6xl" style="background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(124,58,237,0.2))">🌍</div>
+        <div class="p-6">
+          <span class="px-2 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20 mb-3 inline-block">Lifestyle</span>
+          <h3 class="font-bold font-heading text-lg mb-2">Best Cities for Digital Nomads in 2025</h3>
+          <p class="text-slate-400 text-sm mb-4">Lisbon, Medellín, Chiang Mai — we rank the top cities by cost, internet speed, and community.</p>
+          <div class="flex items-center justify-between text-xs text-slate-500"><span>May 28 · 8 min</span><a href="#" class="text-accent hover:underline">Read →</a></div>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-40 flex items-center justify-center text-6xl" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(236,72,153,0.2))">💻</div>
+        <div class="p-6">
+          <span class="px-2 py-1 rounded-full bg-accent/10 text-accent text-xs border border-accent/20 mb-3 inline-block">Career</span>
+          <h3 class="font-bold font-heading text-lg mb-2">10 Skills That Pay the Most in Remote Work</h3>
+          <p class="text-slate-400 text-sm mb-4">From AI engineering to product design — the skills commanding premium remote salaries right now.</p>
+          <div class="flex items-center justify-between text-xs text-slate-500"><span>May 15 · 6 min</span><a href="#" class="text-accent hover:underline">Read →</a></div>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-40 flex items-center justify-center text-6xl" style="background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(6,182,212,0.2))">🧠</div>
+        <div class="p-6">
+          <span class="px-2 py-1 rounded-full bg-green-500/10 text-green-400 text-xs border border-green-500/20 mb-3 inline-block">Productivity</span>
+          <h3 class="font-bold font-heading text-lg mb-2">Deep Work in a World of Slack Pings</h3>
+          <p class="text-slate-400 text-sm mb-4">How top remote workers protect their focus time and achieve 4x output without burning out.</p>
+          <div class="flex items-center justify-between text-xs text-slate-500"><span>May 3 · 7 min</span><a href="#" class="text-accent hover:underline">Read →</a></div>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-40 flex items-center justify-center text-6xl" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.2))">🏡</div>
+        <div class="p-6">
+          <span class="px-2 py-1 rounded-full bg-yellow-500/10 text-yellow-400 text-xs border border-yellow-500/20 mb-3 inline-block">Setup</span>
+          <h3 class="font-bold font-heading text-lg mb-2">The $2,000 Home Office Setup That Changed My Life</h3>
+          <p class="text-slate-400 text-sm mb-4">A detailed breakdown of the gear, furniture and lighting that makes remote work actually comfortable.</p>
+          <div class="flex items-center justify-between text-xs text-slate-500"><span>Apr 20 · 5 min</span><a href="#" class="text-accent hover:underline">Read →</a></div>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-40 flex items-center justify-center text-6xl" style="background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(236,72,153,0.2))">💬</div>
+        <div class="p-6">
+          <span class="px-2 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20 mb-3 inline-block">Communication</span>
+          <h3 class="font-bold font-heading text-lg mb-2">How to Write Like a Remote Work Pro</h3>
+          <p class="text-slate-400 text-sm mb-4">Async communication is a skill. Here's how to write messages that get results without 7 follow-ups.</p>
+          <div class="flex items-center justify-between text-xs text-slate-500"><span>Apr 8 · 9 min</span><a href="#" class="text-accent hover:underline">Read →</a></div>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-40 flex items-center justify-center text-6xl" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(16,185,129,0.2))">📊</div>
+        <div class="p-6">
+          <span class="px-2 py-1 rounded-full bg-accent/10 text-accent text-xs border border-accent/20 mb-3 inline-block">Reports</span>
+          <h3 class="font-bold font-heading text-lg mb-2">Remote Work Salary Report 2025</h3>
+          <p class="text-slate-400 text-sm mb-4">Based on 15,000 data points — average salaries by role, region, experience, and company size.</p>
+          <div class="flex items-center justify-between text-xs text-slate-500"><span>Mar 25 · 10 min</span><a href="#" class="text-accent hover:underline">Read →</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="mt-16 rounded-3xl p-10 text-center" style="background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(124,58,237,0.12));border:1px solid rgba(0,212,255,0.2)">
+      <h2 class="text-2xl md:text-3xl font-black font-heading mb-3">Get the Weekly Remote Digest</h2>
+      <p class="text-slate-400 mb-6">The best remote jobs and articles, curated every Monday. No spam.</p>
+      <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <input type="email" placeholder="your@email.com" class="flex-1 bg-card border border-border rounded-xl px-4 py-3 text-sm outline-none text-slate-200 placeholder-slate-500"/>
+        <button class="px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent2 text-white text-sm font-semibold hover:opacity-90 transition whitespace-nowrap">Subscribe Free</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-border px-6 py-10 mt-10">
+  <div class="max-w-7xl mx-auto text-center text-sm text-slate-500">© 2025 RemoteHub · <a href="privacy.html" class="hover:text-accent">Privacy</a> · <a href="terms.html" class="hover:text-accent">Terms</a></div>
+</footer>
+</body>
+</html>

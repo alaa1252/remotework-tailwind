@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resources — RemoteHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{heading:['Outfit','sans-serif']},colors:{dark:'#080810',card:'#0f0f1a',border:'#1e1e2e',accent:'#00d4ff',accent2:'#7c3aed'}}}}</script>
+  <style>body{font-family:'DM Sans',sans-serif;background:#080810;color:#e2e8f0}h1,h2,h3{font-family:'Outfit',sans-serif}.glass{background:rgba(15,15,26,0.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.07)}.gradient-text{background:linear-gradient(135deg,#00d4ff 0%,#7c3aed 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.glow{box-shadow:0 0 40px rgba(0,212,255,0.15)}.card-hover{transition:transform 0.3s,box-shadow 0.3s}.card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,212,255,0.12)}#mobile-menu{display:none}#mobile-menu.open{display:block}.nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#00d4ff;transition:width 0.3s}.nav-link:hover::after{width:100%}</style>
+</head>
+<body>
+<nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="index.html" class="text-2xl font-bold font-heading gradient-text">RemoteHub</a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <a href="index.html" class="nav-link hover:text-white">Home</a>
+      <a href="explore-jobs.html" class="nav-link hover:text-white">Explore Jobs</a>
+      <a href="companies.html" class="nav-link hover:text-white">Companies</a>
+      <a href="resources.html" class="nav-link text-accent">Resources</a>
+      <a href="blog.html" class="nav-link hover:text-white">Blog</a>
+      <div class="relative group"><button class="nav-link hover:text-white">More ▾</button><div class="absolute top-8 left-0 w-44 glass rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"><a href="community.html" class="block px-4 py-2 hover:text-accent text-sm">Community</a><a href="testimonials.html" class="block px-4 py-2 hover:text-accent text-sm">Testimonials</a><a href="faq.html" class="block px-4 py-2 hover:text-accent text-sm">FAQ</a><a href="contact.html" class="block px-4 py-2 hover:text-accent text-sm">Contact</a><a href="about.html" class="block px-4 py-2 hover:text-accent text-sm">About</a><a href="privacy.html" class="block px-4 py-2 hover:text-accent text-sm">Privacy</a><a href="terms.html" class="block px-4 py-2 hover:text-accent text-sm">Terms</a></div></div>
+    </div>
+    <div class="hidden md:flex items-center gap-3"><a href="#" class="px-4 py-2 text-sm text-slate-300">Log In</a><a href="#" class="px-5 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-accent to-accent2 text-white glow">Get Started</a></div>
+    <button class="md:hidden text-slate-300" onclick="document.getElementById('mobile-menu').classList.toggle('open')"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <div id="mobile-menu" class="md:hidden mt-4 pb-2 flex flex-col gap-2 text-sm text-slate-300"><a href="index.html" class="px-2 py-2 hover:text-accent">Home</a><a href="explore-jobs.html" class="px-2 py-2 hover:text-accent">Explore Jobs</a><a href="resources.html" class="px-2 py-2 text-accent">Resources</a></div>
+</nav>
+
+<section class="pt-36 pb-12 px-6 text-center" style="background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,0.1) 0%,transparent 60%)">
+  <h1 class="text-4xl md:text-5xl font-black font-heading mb-4">Remote Work <span class="gradient-text">Resources</span></h1>
+  <p class="text-slate-400 max-w-2xl mx-auto">Everything you need to succeed as a remote professional</p>
+</section>
+
+<section class="py-10 px-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Resource categories -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      <div class="glass rounded-2xl p-8 card-hover" style="border:1px solid rgba(0,212,255,0.15)">
+        <div class="text-4xl mb-4">📄</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Resume Templates</h3>
+        <p class="text-slate-400 text-sm mb-4">12 ATS-optimized resume templates specifically designed for remote job applications.</p>
+        <a href="#" class="text-accent text-sm hover:underline">Download Free →</a>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover" style="border:1px solid rgba(124,58,237,0.15)">
+        <div class="text-4xl mb-4">🎯</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Interview Prep</h3>
+        <p class="text-slate-400 text-sm mb-4">The most common remote interview questions and how to answer them with confidence.</p>
+        <a href="#" class="text-accent text-sm hover:underline">View Guide →</a>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover" style="border:1px solid rgba(16,185,129,0.15)">
+        <div class="text-4xl mb-4">💰</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Salary Negotiation</h3>
+        <p class="text-slate-400 text-sm mb-4">Scripts, strategies, and market data to help you negotiate the salary you deserve.</p>
+        <a href="#" class="text-accent text-sm hover:underline">Learn More →</a>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover">
+        <div class="text-4xl mb-4">🛠</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Tools Directory</h3>
+        <p class="text-slate-400 text-sm mb-4">A curated list of 80+ tools for remote collaboration, productivity, and communication.</p>
+        <a href="#" class="text-accent text-sm hover:underline">Browse Tools →</a>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover">
+        <div class="text-4xl mb-4">🌐</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Visa & Tax Guide</h3>
+        <p class="text-slate-400 text-sm mb-4">Country-by-country breakdown of digital nomad visas, tax rules, and residency options.</p>
+        <a href="#" class="text-accent text-sm hover:underline">View Guide →</a>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover">
+        <div class="text-4xl mb-4">📚</div>
+        <h3 class="text-xl font-bold font-heading mb-3">Learning Paths</h3>
+        <p class="text-slate-400 text-sm mb-4">Curated courses and certifications to level up your skills and command higher remote salaries.</p>
+        <a href="#" class="text-accent text-sm hover:underline">Explore Paths →</a>
+      </div>
+    </div>
+
+    <!-- Popular tools list -->
+    <h2 class="text-2xl font-black font-heading mb-6">🛠 Top Remote Work Tools</h2>
+    <div class="grid md:grid-cols-2 gap-4 mb-16">
+      <div class="glass rounded-xl p-5 flex items-center gap-4 card-hover">
+        <div class="text-3xl">💬</div>
+        <div>
+          <div class="font-semibold font-heading">Slack</div>
+          <div class="text-sm text-slate-400">Team messaging & channels</div>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-accent/10 text-accent text-xs border border-accent/20">Free tier</span>
+      </div>
+      <div class="glass rounded-xl p-5 flex items-center gap-4 card-hover">
+        <div class="text-3xl">📹</div>
+        <div>
+          <div class="font-semibold font-heading">Loom</div>
+          <div class="text-sm text-slate-400">Async video communication</div>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-accent/10 text-accent text-xs border border-accent/20">Free tier</span>
+      </div>
+      <div class="glass rounded-xl p-5 flex items-center gap-4 card-hover">
+        <div class="text-3xl">📋</div>
+        <div>
+          <div class="font-semibold font-heading">Notion</div>
+          <div class="text-sm text-slate-400">Docs, wikis & databases</div>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs border border-green-500/20">Freemium</span>
+      </div>
+      <div class="glass rounded-xl p-5 flex items-center gap-4 card-hover">
+        <div class="text-3xl">📊</div>
+        <div>
+          <div class="font-semibold font-heading">Linear</div>
+          <div class="text-sm text-slate-400">Issue tracking & sprints</div>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs border border-green-500/20">Freemium</span>
+      </div>
+      <div class="glass rounded-xl p-5 flex items-center gap-4 card-hover">
+        <div class="text-3xl">🔐</div>
+        <div>
+          <div class="font-semibold font-heading">1Password</div>
+          <div class="text-sm text-slate-400">Password & secrets manager</div>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20">Paid</span>
+      </div>
+      <div class="glass rounded-xl p-5 flex items-center gap-4 card-hover">
+        <div class="text-3xl">📅</div>
+        <div>
+          <div class="font-semibold font-heading">Calendly</div>
+          <div class="text-sm text-slate-400">Meeting scheduling across timezones</div>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-accent/10 text-accent text-xs border border-accent/20">Free tier</span>
+      </div>
+    </div>
+
+    <!-- Stats banner -->
+    <div class="rounded-3xl p-10" style="background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(124,58,237,0.12));border:1px solid rgba(0,212,255,0.2)">
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div>
+          <div class="text-4xl font-black font-heading" style="background:linear-gradient(135deg,#00d4ff,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent">80+</div>
+          <div class="text-slate-400 mt-2">Curated Tools</div>
+        </div>
+        <div>
+          <div class="text-4xl font-black font-heading" style="background:linear-gradient(135deg,#00d4ff,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent">30+</div>
+          <div class="text-slate-400 mt-2">Country Visa Guides</div>
+        </div>
+        <div>
+          <div class="text-4xl font-black font-heading" style="background:linear-gradient(135deg,#00d4ff,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent">12</div>
+          <div class="text-slate-400 mt-2">Resume Templates</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-border px-6 py-10 mt-10">
+  <div class="max-w-7xl mx-auto text-center text-sm text-slate-500">© 2025 RemoteHub · <a href="privacy.html" class="hover:text-accent">Privacy</a> · <a href="terms.html" class="hover:text-accent">Terms</a></div>
+</footer>
+</body>
+</html>

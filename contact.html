@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — RemoteHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{heading:['Outfit','sans-serif']},colors:{dark:'#080810',card:'#0f0f1a',border:'#1e1e2e',accent:'#00d4ff',accent2:'#7c3aed'}}}}</script>
+  <style>body{font-family:'DM Sans',sans-serif;background:#080810;color:#e2e8f0}h1,h2,h3{font-family:'Outfit',sans-serif}.glass{background:rgba(15,15,26,0.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.07)}.gradient-text{background:linear-gradient(135deg,#00d4ff 0%,#7c3aed 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.glow{box-shadow:0 0 40px rgba(0,212,255,0.15)}.input-field{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 16px;width:100%;color:#e2e8f0;font-size:0.875rem;outline:none;transition:border-color 0.2s}.input-field:focus{border-color:#00d4ff}.input-field::placeholder{color:#6b7280}#mobile-menu{display:none}#mobile-menu.open{display:block}.nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#00d4ff;transition:width 0.3s}.nav-link:hover::after{width:100%}.success-toast{position:fixed;bottom:24px;right:24px;z-index:100;transform:translateY(100px);opacity:0;transition:all 0.4s}.success-toast.show{transform:translateY(0);opacity:1}</style>
+</head>
+<body>
+<nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="index.html" class="text-2xl font-bold font-heading gradient-text">RemoteHub</a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <a href="index.html" class="nav-link hover:text-white">Home</a>
+      <a href="explore-jobs.html" class="nav-link hover:text-white">Explore Jobs</a>
+      <a href="companies.html" class="nav-link hover:text-white">Companies</a>
+      <a href="resources.html" class="nav-link hover:text-white">Resources</a>
+      <a href="blog.html" class="nav-link hover:text-white">Blog</a>
+      <div class="relative group"><button class="nav-link hover:text-white">More ▾</button><div class="absolute top-8 left-0 w-44 glass rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"><a href="community.html" class="block px-4 py-2 hover:text-accent text-sm">Community</a><a href="testimonials.html" class="block px-4 py-2 hover:text-accent text-sm">Testimonials</a><a href="faq.html" class="block px-4 py-2 hover:text-accent text-sm">FAQ</a><a href="contact.html" class="block px-4 py-2 text-accent text-sm">Contact</a><a href="about.html" class="block px-4 py-2 hover:text-accent text-sm">About</a><a href="privacy.html" class="block px-4 py-2 hover:text-accent text-sm">Privacy</a><a href="terms.html" class="block px-4 py-2 hover:text-accent text-sm">Terms</a></div></div>
+    </div>
+    <div class="hidden md:flex items-center gap-3"><a href="#" class="px-4 py-2 text-sm text-slate-300">Log In</a><a href="#" class="px-5 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-accent to-accent2 text-white glow">Get Started</a></div>
+    <button class="md:hidden text-slate-300" onclick="document.getElementById('mobile-menu').classList.toggle('open')"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <div id="mobile-menu" class="md:hidden mt-4 pb-2 flex flex-col gap-2 text-sm text-slate-300"><a href="index.html" class="px-2 py-2 hover:text-accent">Home</a><a href="contact.html" class="px-2 py-2 text-accent">Contact</a></div>
+</nav>
+
+<section class="pt-36 pb-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-black font-heading mb-4">Get in <span class="gradient-text">Touch</span></h1>
+      <p class="text-slate-400">We'd love to hear from you. Our team replies within 2 hours on weekdays.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- Contact Info -->
+      <div>
+        <h2 class="text-xl font-bold font-heading mb-6">How can we help?</h2>
+        <div class="flex flex-col gap-4 mb-10">
+          <div class="glass rounded-2xl p-5 flex items-start gap-4">
+            <div class="text-2xl">💼</div>
+            <div><div class="font-semibold font-heading mb-1">Job Seekers</div><div class="text-sm text-slate-400">support@remotehub.io</div><div class="text-xs text-slate-500 mt-1">Account, applications, alerts</div></div>
+          </div>
+          <div class="glass rounded-2xl p-5 flex items-start gap-4">
+            <div class="text-2xl">🏢</div>
+            <div><div class="font-semibold font-heading mb-1">Employers</div><div class="text-sm text-slate-400">companies@remotehub.io</div><div class="text-xs text-slate-500 mt-1">Job postings, billing, partnerships</div></div>
+          </div>
+          <div class="glass rounded-2xl p-5 flex items-start gap-4">
+            <div class="text-2xl">🛡</div>
+            <div><div class="font-semibold font-heading mb-1">Trust & Safety</div><div class="text-sm text-slate-400">trust@remotehub.io</div><div class="text-xs text-slate-500 mt-1">Report scams, fake listings, abuse</div></div>
+          </div>
+          <div class="glass rounded-2xl p-5 flex items-start gap-4">
+            <div class="text-2xl">📰</div>
+            <div><div class="font-semibold font-heading mb-1">Press & Media</div><div class="text-sm text-slate-400">press@remotehub.io</div><div class="text-xs text-slate-500 mt-1">Media enquiries and interviews</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="text-sm font-semibold mb-4">Follow Us</div>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center text-slate-400 hover:text-accent transition font-bold text-sm">𝕏</a>
+            <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center text-slate-400 hover:text-accent transition font-bold text-sm">in</a>
+            <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center text-slate-400 hover:text-accent transition font-bold text-sm">IG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="glass rounded-3xl p-8 glow" style="border:1px solid rgba(0,212,255,0.15)">
+        <h2 class="text-xl font-bold font-heading mb-6">Send Us a Message</h2>
+        <form id="contact-form" class="flex flex-col gap-5" onsubmit="handleSubmit(event)">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-slate-400 mb-1 block">First Name *</label>
+              <input type="text" required placeholder="Alex" class="input-field"/>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 mb-1 block">Last Name *</label>
+              <input type="text" required placeholder="Kim" class="input-field"/>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 mb-1 block">Email Address *</label>
+            <input type="email" required placeholder="alex@email.com" class="input-field"/>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 mb-1 block">Subject *</label>
+            <select required class="input-field" style="background:rgba(255,255,255,0.03)">
+              <option value="">Select a topic...</option>
+              <option>Account & Login Issues</option>
+              <option>Job Application Help</option>
+              <option>Reporting a Scam / Fake Listing</option>
+              <option>Company / Employer Enquiry</option>
+              <option>Partnership & Press</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 mb-1 block">Message *</label>
+            <textarea required rows="5" placeholder="Describe your issue or question in detail..." class="input-field resize-none"></textarea>
+          </div>
+          <div class="flex items-start gap-3">
+            <input type="checkbox" required id="privacy" class="mt-1 accent-cyan-500"/>
+            <label for="privacy" class="text-xs text-slate-400">I agree to RemoteHub's <a href="privacy.html" class="text-accent hover:underline">Privacy Policy</a> and consent to being contacted regarding my enquiry.</label>
+          </div>
+          <button type="submit" id="submit-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-accent to-accent2 text-white font-semibold hover:opacity-90 transition">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Success Toast -->
+<div id="toast" class="success-toast glass rounded-2xl px-6 py-4 flex items-center gap-3 glow">
+  <span class="text-green-400 text-xl">✓</span>
+  <div><div class="font-semibold text-sm">Message sent!</div><div class="text-xs text-slate-400">We'll reply within 2 hours.</div></div>
+</div>
+
+<footer class="border-t border-border px-6 py-10">
+  <div class="max-w-7xl mx-auto text-center text-sm text-slate-500">© 2025 RemoteHub · <a href="privacy.html" class="hover:text-accent">Privacy</a> · <a href="terms.html" class="hover:text-accent">Terms</a></div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('contact-form').reset();
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }, 1200);
+}
+</script>
+</body>
+</html>

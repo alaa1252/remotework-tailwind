@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Community — RemoteHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{heading:['Outfit','sans-serif']},colors:{dark:'#080810',card:'#0f0f1a',border:'#1e1e2e',accent:'#00d4ff',accent2:'#7c3aed'}}}}</script>
+  <style>body{font-family:'DM Sans',sans-serif;background:#080810;color:#e2e8f0}h1,h2,h3{font-family:'Outfit',sans-serif}.glass{background:rgba(15,15,26,0.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.07)}.gradient-text{background:linear-gradient(135deg,#00d4ff 0%,#7c3aed 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.glow{box-shadow:0 0 40px rgba(0,212,255,0.15)}.card-hover{transition:transform 0.3s,box-shadow 0.3s}.card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,212,255,0.12)}#mobile-menu{display:none}#mobile-menu.open{display:block}.nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#00d4ff;transition:width 0.3s}.nav-link:hover::after{width:100%}</style>
+</head>
+<body>
+<nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="index.html" class="text-2xl font-bold font-heading gradient-text">RemoteHub</a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <a href="index.html" class="nav-link hover:text-white">Home</a>
+      <a href="explore-jobs.html" class="nav-link hover:text-white">Explore Jobs</a>
+      <a href="companies.html" class="nav-link hover:text-white">Companies</a>
+      <a href="resources.html" class="nav-link hover:text-white">Resources</a>
+      <a href="blog.html" class="nav-link hover:text-white">Blog</a>
+      <div class="relative group"><button class="nav-link hover:text-white">More ▾</button><div class="absolute top-8 left-0 w-44 glass rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"><a href="community.html" class="block px-4 py-2 text-accent text-sm">Community</a><a href="testimonials.html" class="block px-4 py-2 hover:text-accent text-sm">Testimonials</a><a href="faq.html" class="block px-4 py-2 hover:text-accent text-sm">FAQ</a><a href="contact.html" class="block px-4 py-2 hover:text-accent text-sm">Contact</a><a href="about.html" class="block px-4 py-2 hover:text-accent text-sm">About</a><a href="privacy.html" class="block px-4 py-2 hover:text-accent text-sm">Privacy</a><a href="terms.html" class="block px-4 py-2 hover:text-accent text-sm">Terms</a></div></div>
+    </div>
+    <div class="hidden md:flex items-center gap-3"><a href="#" class="px-4 py-2 text-sm text-slate-300">Log In</a><a href="#" class="px-5 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-accent to-accent2 text-white glow">Get Started</a></div>
+    <button class="md:hidden text-slate-300" onclick="document.getElementById('mobile-menu').classList.toggle('open')"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <div id="mobile-menu" class="md:hidden mt-4 pb-2 flex flex-col gap-2 text-sm text-slate-300"><a href="index.html" class="px-2 py-2 hover:text-accent">Home</a><a href="community.html" class="px-2 py-2 text-accent">Community</a></div>
+</nav>
+
+<section class="pt-36 pb-12 px-6 text-center" style="background:radial-gradient(ellipse at 50% 0%,rgba(0,212,255,0.08) 0%,transparent 60%)">
+  <h1 class="text-4xl md:text-5xl font-black font-heading mb-4">The RemoteHub <span class="gradient-text">Community</span></h1>
+  <p class="text-slate-400 max-w-2xl mx-auto mb-8">98,000+ remote workers sharing tips, opportunities, and support across the globe</p>
+  <a href="#" class="px-8 py-4 rounded-full bg-gradient-to-r from-accent to-accent2 text-white font-semibold hover:opacity-90 transition glow">Join the Community</a>
+</section>
+
+<section class="py-10 px-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Community Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+      <div class="glass rounded-2xl p-5 text-center card-hover"><div class="text-3xl font-black font-heading gradient-text mb-1">98K</div><div class="text-sm text-slate-400">Members</div></div>
+      <div class="glass rounded-2xl p-5 text-center card-hover"><div class="text-3xl font-black font-heading gradient-text mb-1">140+</div><div class="text-sm text-slate-400">Countries</div></div>
+      <div class="glass rounded-2xl p-5 text-center card-hover"><div class="text-3xl font-black font-heading gradient-text mb-1">250+</div><div class="text-sm text-slate-400">Local Groups</div></div>
+      <div class="glass rounded-2xl p-5 text-center card-hover"><div class="text-3xl font-black font-heading gradient-text mb-1">1.2K</div><div class="text-sm text-slate-400">Posts/Day</div></div>
+    </div>
+
+    <!-- Channels -->
+    <h2 class="text-2xl font-black font-heading mb-6">🗨️ Community Channels</h2>
+    <div class="grid md:grid-cols-2 gap-4 mb-16">
+      <div class="glass rounded-2xl p-5 flex items-center justify-between card-hover">
+        <div class="flex items-center gap-4"><div class="text-2xl">💼</div><div><div class="font-semibold font-heading"># job-opportunities</div><div class="text-sm text-slate-400">Share & discover remote opportunities</div></div></div>
+        <span class="text-xs text-accent">4.2K members</span>
+      </div>
+      <div class="glass rounded-2xl p-5 flex items-center justify-between card-hover">
+        <div class="flex items-center gap-4"><div class="text-2xl">🌍</div><div><div class="font-semibold font-heading"># digital-nomads</div><div class="text-sm text-slate-400">City tips, visas, and local meetups</div></div></div>
+        <span class="text-xs text-accent">7.8K members</span>
+      </div>
+      <div class="glass rounded-2xl p-5 flex items-center justify-between card-hover">
+        <div class="flex items-center gap-4"><div class="text-2xl">🧠</div><div><div class="font-semibold font-heading"># productivity-hacks</div><div class="text-sm text-slate-400">Tools, routines, and strategies</div></div></div>
+        <span class="text-xs text-accent">5.1K members</span>
+      </div>
+      <div class="glass rounded-2xl p-5 flex items-center justify-between card-hover">
+        <div class="flex items-center gap-4"><div class="text-2xl">💬</div><div><div class="font-semibold font-heading"># interview-prep</div><div class="text-sm text-slate-400">Mock interviews and feedback</div></div></div>
+        <span class="text-xs text-accent">3.3K members</span>
+      </div>
+      <div class="glass rounded-2xl p-5 flex items-center justify-between card-hover">
+        <div class="flex items-center gap-4"><div class="text-2xl">📈</div><div><div class="font-semibold font-heading"># freelance-&-contracts</div><div class="text-sm text-slate-400">Rates, contracts, and clients</div></div></div>
+        <span class="text-xs text-accent">2.9K members</span>
+      </div>
+      <div class="glass rounded-2xl p-5 flex items-center justify-between card-hover">
+        <div class="flex items-center gap-4"><div class="text-2xl">🎉</div><div><div class="font-semibold font-heading"># wins-&-celebrations</div><div class="text-sm text-slate-400">Share your remote work wins!</div></div></div>
+        <span class="text-xs text-accent">9.6K members</span>
+      </div>
+    </div>
+
+    <!-- Upcoming Events -->
+    <h2 class="text-2xl font-black font-heading mb-6">📅 Upcoming Events</h2>
+    <div class="flex flex-col gap-4 mb-16">
+      <div class="glass rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center gap-4 card-hover" style="border:1px solid rgba(0,212,255,0.15)">
+        <div class="glass rounded-xl p-3 text-center min-w-16"><div class="text-xs text-slate-400 uppercase">Jun</div><div class="text-2xl font-black font-heading gradient-text">18</div></div>
+        <div class="flex-1"><h3 class="font-bold font-heading">Remote Salary Negotiation Masterclass</h3><p class="text-sm text-slate-400 mt-1">Live session with negotiation expert + Q&A · 90 minutes</p></div>
+        <div class="flex items-center gap-3"><span class="text-xs text-slate-500">🌐 Virtual · Free</span><button class="px-4 py-2 rounded-xl bg-gradient-to-r from-accent to-accent2 text-white text-xs font-semibold">Register</button></div>
+      </div>
+      <div class="glass rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center gap-4 card-hover">
+        <div class="glass rounded-xl p-3 text-center min-w-16"><div class="text-xs text-slate-400 uppercase">Jun</div><div class="text-2xl font-black font-heading gradient-text">25</div></div>
+        <div class="flex-1"><h3 class="font-bold font-heading">Lisbon Digital Nomad Meetup</h3><p class="text-sm text-slate-400 mt-1">Monthly in-person gathering for remote workers in Lisbon</p></div>
+        <div class="flex items-center gap-3"><span class="text-xs text-slate-500">📍 Lisbon · Free</span><button class="px-4 py-2 rounded-xl glass border border-slate-700 text-white text-xs font-semibold">Join</button></div>
+      </div>
+      <div class="glass rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center gap-4 card-hover">
+        <div class="glass rounded-xl p-3 text-center min-w-16"><div class="text-xs text-slate-400 uppercase">Jul</div><div class="text-2xl font-black font-heading gradient-text">03</div></div>
+        <div class="flex-1"><h3 class="font-bold font-heading">Remote Engineering AMA: Land $150K+ Roles</h3><p class="text-sm text-slate-400 mt-1">Q&A with senior engineers at Stripe, Vercel, and GitLab</p></div>
+        <div class="flex items-center gap-3"><span class="text-xs text-slate-500">🌐 Virtual · Free</span><button class="px-4 py-2 rounded-xl glass border border-slate-700 text-white text-xs font-semibold">Register</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-border px-6 py-10">
+  <div class="max-w-7xl mx-auto text-center text-sm text-slate-500">© 2025 RemoteHub · <a href="privacy.html" class="hover:text-accent">Privacy</a> · <a href="terms.html" class="hover:text-accent">Terms</a></div>
+</footer>
+</body>
+</html>
